@@ -1,4 +1,6 @@
 FROM node:22-alpine
+# Take the security fixes published after the base image was built.
+RUN apk upgrade --no-cache
 WORKDIR /app
 COPY package.json package-lock.json index.js ./
 ENV PORT=3000
